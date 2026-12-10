@@ -1521,6 +1521,7 @@ The Javascript FileDownload class handles the following http status codes:</br><
 </table>
 </br>
 </br>
+
 ## 4	BFF (Back-end For Front-end) - Reverse Proxy
 </br>
 As the first parameter of the RegisterTheGroup methods we provided for the passage of a possible authorization token (e.g. jwt, bearer) in case of cors calls. I aim to simplify testing but it is not recommended to expose tokens within web pages. Below we show a simple example of a Reverse Proxy that will query a remote service for downloading a document, adding the authorization token in the request header, transmitting it in blocks to the cient.
