@@ -1532,6 +1532,9 @@ Among the parameters of the RegisterTheGroup method of the two javascript classe
 </br>
 In computer networks, a reverse proxy is a type of proxy that retrieves content on behalf of a client from one or more servers. This content is then transferred to the client as if it came from the same proxy, which then appears to the client as a server.
 </br>
+</br>
+<img width="617" height="257" alt="reverse-proxy-example" src="https://github.com/user-attachments/assets/39beb2b7-dc78-4831-b65b-4d99c7783261" />
+
 
 
 
