@@ -1527,7 +1527,11 @@ The Javascript FileDownload class handles the following http status codes:</br><
 Among the parameters of the RegisterTheGroup method of the two javascript classes we also provided the optional passing of an authorization token (e.g. bearer token) for cors calls in order to simplify testing. However, since it is not recommended to expose tokens within web pages, below we show a simple example of a reverse proxy for querying a remote service designed to return a document to the client.
 </br>
 </br>
-
+<ins><strong>What is a Reverse Proxy?</strong></ins>
+</br>
+</br>
+In computer networks, a reverse proxy is a type of proxy that retrieves content on behalf of a client from one or more servers. This content is then transferred to the client as if it came from the same proxy, which then appears to the client as a server.
+</br>
 
 
 
