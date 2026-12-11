@@ -1621,4 +1621,24 @@ public async Task<ActionResult> DownloadTemporaryDocument(int User_Id, int Doc_T
         }
 
 ```
+</br>
+If reading a large document from the dbms crashes, returning a timeout error message (a problem reported by Microsoft), you can choose either to transform the function from asynchronous to synchronous or add the following two instructions to the beginning of program.cs:
+</br>
+</br>
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+
+AppContext.SetSwitch(
+    "Switch.Microsoft.Data.SqlClient.UseCompatibilityAsyncBehaviour",
+    false);
+
+AppContext.SetSwitch(
+    "Switch.Microsoft.Data.SqlClient.UseCompatibilityProcessSni",
+    false);
+
+```
+</br>
+</br>
+This last configuration is still in the experimental phase, so it is advisable to carry out appropriate tests before moving it to the production environment.
 
