@@ -1537,7 +1537,88 @@ In computer networks, a reverse proxy is a type of proxy that retrieves content 
 </br>
 </br>
 In our example, the web server that provides services external to the user website, including the authentication server with the release of a bearer token, exposes one in particular called "DownloadTemporaryDocument". Within a web page the user will be able to download a series of documents. To avoid saving the authorization token on the HTML page, the call will be directed to a service internal to the user web server, which, in turn, will make the call to the external web service "DownloadTemporaryDocument" by including the authorization token in the 'Authorization' section of the header.
+</br>
+This is followed by the implementation of the two services. 
+</br>
+</br>
 
+```csharp
+//External service
+[HttpGet]
+[Route("Offers/DownloadTemporaryDocument")]
+public async Task<ActionResult> DownloadTemporaryDocument(int User_Id, int Doc_Type, int Doc_Id, CancellationToken cancellationToken)
+{
+	using (var db = new AuthorizationDb())
+	{
+		var document = await db.Users_Documents.
+			Where(x => x.User_Id == User_Id && x.Doc_Type == Doc_Type && x.Doc_Id == Doc_Id).
+			FirstOrDefaultAsync(cancellationToken);
+		if (document == null) return StatusCode(StatusCodes.Status204NoContent);
+		return File(document.File_Buffer, document.Mime_Type, document.File_Name);
+	}
+}
 
+//Internal service
+        [HttpGet]
+        [Route("Offers/DownloadTemporaryDocument")]
+        public async Task DownloadTemporaryDocument(int Doc_Id, int User_Id, int Doc_Type)
+        {
+            // 1. Retrieving the bearer token
+            var token = GetBearerToken();
 
+            // 2. Preparing the API request
+            string url = "https://www.externalservices/DownloadTemporaryDocument?"+Request.QueryString.ToString();
+
+            using var request = new HttpRequestMessage(HttpMethod.Get, url);
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+            // 3. Sending the request without waiting for the content download to complete
+            HttpClient _httpClient = new HttpClient();
+            using var response = await _httpClient.SendAsync(
+                                        request,
+                                        HttpCompletionOption.ResponseHeadersRead,
+                                        HttpContext.RequestAborted);
+
+            response.EnsureSuccessStatusCode();
+
+            // 4. Retrieving file headers
+
+            var contentType = response.Content.Headers.ContentType?.ToString();
+
+            var fileName =
+                response.Content.Headers.ContentDisposition?.FileNameStar
+                ?? response.Content.Headers.ContentDisposition?.FileName;
+
+            if (string.IsNullOrWhiteSpace(contentType) ||
+                string.IsNullOrWhiteSpace(fileName))
+            {
+                Response.StatusCode = StatusCodes.Status502BadGateway;
+                return;
+            }
+
+            fileName = fileName.Trim('"');
+
+            // 5. Opening the remote stream
+            await using var remoteStream =
+                await response.Content.ReadAsStreamAsync(
+                    HttpContext.RequestAborted);
+
+            // 6. Setting response headers
+            Response.ContentType = contentType;
+
+            Response.Headers.ContentDisposition =
+                new System.Net.Mime.ContentDisposition
+                {
+                    FileName = fileName,
+                    Inline = false
+                }.ToString();
+
+            // 7. Streaming direct to the browser
+            await remoteStream.CopyToAsync(
+                Response.Body,
+                bufferSize: 64 * 1024,
+                HttpContext.RequestAborted);
+        }
+
+```
 
