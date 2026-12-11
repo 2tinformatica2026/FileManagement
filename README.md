@@ -1534,7 +1534,9 @@ In computer networks, a reverse proxy is a type of proxy that retrieves content 
 </br>
 </br>
 <img width="617" height="257" alt="reverse-proxy-example" src="https://github.com/user-attachments/assets/39beb2b7-dc78-4831-b65b-4d99c7783261" />
-
+</br>
+</br>
+In our example, the web server that provides services external to the user website, including the authentication server with the release of a bearer token, exposes one in particular called "DownloadTemporaryDocument". Within a web page the user will be able to download a series of documents. To avoid saving the authorization token on the HTML page, the call will be directed to a service internal to the user web server, which, in turn, will make the call to the external web service "DownloadTemporaryDocument" by including the authorization token in the 'Authorization' section of the header.
 
 
 
