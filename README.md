@@ -1545,7 +1545,7 @@ This is followed by the implementation of the two services.
 ```csharp
 //External service
 [HttpGet]
-[Route("Offers/DownloadTemporaryDocument")]
+[Route("DownloadTemporaryDocument")]
 public async Task<ActionResult> DownloadTemporaryDocument(int User_Id, int Doc_Type, int Doc_Id, CancellationToken cancellationToken)
 {
 	using (var db = new AuthorizationDb())
