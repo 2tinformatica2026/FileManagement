@@ -15,7 +15,7 @@ using Microsoft.AspNetCore.Cors.Infrastructure;
 //      "WithHeaders": []
 //    }
 //  }
-namespace PQPO.Cors
+namespace FileManagement.Cors
 {
     public class CORS
     {
