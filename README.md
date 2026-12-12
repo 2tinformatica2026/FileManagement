@@ -1679,6 +1679,8 @@ For example, a call can also reach the server, be processed, and modify data, bu
 
 Furthermore, CORS does not protect the server from requests made directly by server-to-server applications, tools like Postman, or standalone HTTP clients.
 
+Without prejudice to the prescriptions represented, in the cors folder you will find a convenient class to define the HTTP headers of the services.
+
 
 
 
