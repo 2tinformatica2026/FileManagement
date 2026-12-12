@@ -1560,7 +1560,7 @@ public async Task<ActionResult> DownloadTemporaryDocument(int User_Id, int Doc_T
 
 //Internal service
         [HttpGet]
-        [Route("Offers/DownloadTemporaryDocument")]
+        [Route("DownloadTemporaryDocument")]
         public async Task DownloadTemporaryDocument(int Doc_Id, int User_Id, int Doc_Type)
         {
             // 1. Retrieving the bearer token
