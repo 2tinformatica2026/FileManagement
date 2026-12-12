@@ -1646,7 +1646,7 @@ This last configuration is still in the experimental phase, so it is advisable t
 <ins><strong>CORS - Cross-Origin Resource Sharing</strong></ins>
 </br>
 </br>
-When we talk about CORS (Cross-Origin Resource Sharing) we are referring to a security mechanism implemented by browsers, not to a security feature specific to web servers.
+When we talk about CORS we are referring to a security mechanism implemented by browsers, not to a security feature specific to web servers.
 
 
 In particular, when a web page makes an HTTP request via JavaScript to a service belonging to an origin other than that of the page itself, the browser applies CORS rules to determine whether the JavaScript code can access the response.
