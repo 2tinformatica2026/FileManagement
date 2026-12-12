@@ -1645,27 +1645,38 @@ This last configuration is still in the experimental phase, so it is advisable t
 </br>
 <ins><strong>CORS - Cross-Origin Resource Sharing</strong></ins>
 </br>
+</br>
 When we talk about CORS (Cross-Origin Resource Sharing) we are referring to a security mechanism implemented by browsers, not to a security feature specific to web servers.
-</br>
+
+
 In particular, when a web page makes an HTTP request via JavaScript to a service belonging to an origin other than that of the page itself, the browser applies CORS rules to determine whether the JavaScript code can access the response.
-</br>
+
+
 For this purpose, the recipient server must provide specific HTTP headers (e.g., Access-Control-Allow-Origin, Access-Control-Allow-Methods, and Access-Control-Allow-Headers), through which it declares which sources, methods, and headers it authorizes.
-</br>
+
+
 Depending on the type of request, the browser can:
-</br>
+
+
 -	Send the actual request directly and subsequently verify the CORS headers in the response.
 -	Make an HTTP OPTIONS request (called a preflight request) beforehand to verify that the server authorizes the origin, method, and headers that will be used in the actual request.
-</br>
+
+
 It is therefore the browser that enforces CORS policies, while the recipient server is responsible for correctly configuring the headers that define permissions.
-</br>
+
+
 So, CORS is not an authentication mechanism or a firewall.
-</br>
+
+
 CORS does not necessarily prevent a server from receiving a request from another domain. It mainly prevents JavaScript, running in the browser, from reading the response when CORS conditions are not met.
-</br>
+
+
 This distinction is fundamental.
-</br>
+
+
 For example, a call can also reach the server, be processed, and modify data, but the browser can still prevent the calling JavaScript from reading the response.
-</br>
+
+
 Furthermore, CORS does not protect the server from requests made directly by server-to-server applications, tools like Postman, or standalone HTTP clients.
 
 
