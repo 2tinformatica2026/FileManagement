@@ -1524,7 +1524,7 @@ The Javascript FileDownload class handles the following http status codes:</br><
 
 ## 4	BFF (Back-end For Front-end) - Reverse Proxy
 </br>
-Among the parameters of the RegisterTheGroup method of the two javascript classes we also provided the optional passing of an authorization token (e.g. bearer token) for cors calls in order to simplify testing. However, since it is not recommended to expose tokens within web pages, below we show a simple example of a reverse proxy for querying a remote service designed to return a document to the client.
+Among the parameters of the RegisterTheGroup method of the two javascript classes we also provided the optional passing of an authorization token (e.g. bearer token) for <strong>cors</strong> calls in order to simplify testing. However, since it is not recommended to expose tokens within web pages, below we show a simple example of a reverse proxy for querying a remote service designed to return a document to the client.
 </br>
 </br>
 <ins><strong>What is a Reverse Proxy?</strong></ins>
@@ -1641,4 +1641,11 @@ AppContext.SetSwitch(
 </br>
 </br>
 This last configuration is still in the experimental phase, so it is advisable to carry out appropriate tests before moving it to the production environment.
+</br>
+</br>
+<ins><strong>CORS - Cross-Origin Resource Sharing</strong></ins>
+
+
+
+
 
